@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RamRaman Search & Website Builder</title>
+
+<title>RamanQuiz Search & Website Builder</title>
 
 <style>
+
 *{
 margin:0;
 padding:0;
@@ -126,19 +128,22 @@ color:white;
 padding:10px 15px;
 border-radius:12px;
 }
+
 </style>
 </head>
+
 <body>
 
 <div class="container">
 
-<div class="logo">Search Website</div>
+<div class="logo">RamanQuiz</div>
 
 <div class="subtitle">
 Search or Create Your Website
 </div>
 
 <div class="search-box">
+
 <input
 type="text"
 id="searchInput"
@@ -155,9 +160,11 @@ class="create-btn"
 onclick="showBuilder()">
 Create Site
 </button>
+
 </div>
 
 <div class="cards">
+<div class="card">ramanquiz.com</div>
 <div class="card">raman.com</div>
 <div class="card">ramkargwal.com</div>
 <div class="card">ramraman.com</div>
@@ -167,36 +174,24 @@ Create Site
 
 <h2>Create Website</h2>
 
-<input
-type="text"
-id="siteName"
-placeholder="Website Name">
+<input type="text" id="siteName" placeholder="Website Name">
 
-<input
-type="text"
-id="subdomain"
-placeholder="Subdomain">
+<input type="text" id="subdomain" placeholder="Subdomain">
 
 <select id="domain">
+<option>ramanquiz.com</option>
 <option>ramraman.com</option>
 <option>raman.com</option>
 <option>ramkargwal.com</option>
 </select>
 
-<input
-type="file"
-id="htmlFile"
-accept=".html">
+<input type="file" id="htmlFile" accept=".html">
 
-<button
-class="publish-btn"
-onclick="createWebsite()">
+<button class="publish-btn" onclick="createWebsite()">
 Create Website
 </button>
 
-<div
-class="result"
-id="result">
+<div class="result" id="result">
 No website created yet.
 </div>
 
@@ -210,8 +205,7 @@ let websites = {};
 
 function showBuilder(){
 
-let panel =
-document.getElementById("builderPanel");
+let panel = document.getElementById("builderPanel");
 
 panel.style.display =
 panel.style.display==="block"
@@ -222,17 +216,10 @@ panel.style.display==="block"
 
 function createWebsite(){
 
-let siteName =
-document.getElementById("siteName").value.trim();
-
-let subdomain =
-document.getElementById("subdomain").value.trim();
-
-let domain =
-document.getElementById("domain").value;
-
-let file =
-document.getElementById("htmlFile").files[0];
+let siteName = document.getElementById("siteName").value.trim();
+let subdomain = document.getElementById("subdomain").value.trim();
+let domain = document.getElementById("domain").value;
+let file = document.getElementById("htmlFile").files[0];
 
 if(!siteName || !subdomain || !file){
 alert("Please fill all fields");
@@ -243,8 +230,7 @@ let reader = new FileReader();
 
 reader.onload = function(e){
 
-let url =
-subdomain + "." + domain;
+let url = subdomain + "." + domain;
 
 websites[url] = e.target.result;
 
@@ -265,11 +251,19 @@ reader.readAsText(file);
 
 function openSite(){
 
-let text =
-document.getElementById("searchInput")
+let text = document
+.getElementById("searchInput")
 .value
 .trim()
 .toLowerCase();
+
+if(text==="ramanquiz.com"){
+window.open(
+"https://ramkargwal.github.io/lab/raman_quiz_challenge.html",
+"_blank"
+);
+return;
+}
 
 if(text==="raman.com"){
 window.open(
@@ -297,9 +291,7 @@ return;
 
 if(websites[text]){
 
-let newWindow =
-window.open();
-
+let newWindow = window.open();
 newWindow.document.open();
 newWindow.document.write(websites[text]);
 newWindow.document.close();
